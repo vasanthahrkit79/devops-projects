@@ -1,0 +1,120 @@
+
+pipeline {
+    agent any
+
+    environment {
+        DOCKERHUB_REPO_USERNAME = "vasanthakumara79"
+        IMAGE_NAME = "nodejs-task-manager"
+        TAG = "${BUILD_NUMBER}"
+        DOCKER_IMAGE = "${DOCKERHUB_REPO_USERNAME}/${IMAGE_NAME}:${BUILD_NUMBER}"
+        DOCKER_CRED = credentials('Docker-cred')
+    }
+
+    stages {
+
+        stage('Git Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/vasanthahrkit79/Cloud-Devops-Project.git'
+            }
+        }
+
+        stage('Install NodeJS Dependencies') {
+            steps {
+                dir('nodejs-task-manager-cicd') {
+                    sh 'npm ci'
+                }
+            }
+        }
+
+        stage('Execute Test Cases') {
+            steps {
+                dir('nodejs-task-manager-cicd') {
+                    sh 'npm test'
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dir('nodejs-task-manager-cicd') {
+                    sh '''
+                        docker build -t ${DOCKER_IMAGE} .
+                    '''
+                }
+            }
+        }
+
+        stage('Push Image to Docker Hub') {
+            steps {
+                sh '''
+                    echo ${DOCKER_CRED_PSW} | docker login -u ${DOCKER_CRED_USR} --password-stdin
+
+                    docker push ${DOCKER_IMAGE}
+
+                    docker logout
+                '''
+            }
+        }
+
+        stage('Deploy Application to Kubernetes') {
+            steps {
+                dir('nodejs-task-manager-cicd/kubernetes') {
+                  
+                    sshagent(credentials: ['Kube-cred']) {
+
+                        sh '''
+                            echo " update deployment file dynamically"
+                            sed -i "s|IMAGE_PLACEHOLDER|${DOCKER_IMAGE}|g" deployment.yaml
+                            
+                            echo "Copy Kubernetes manifests to remote EC2"
+
+                            scp -o StrictHostKeyChecking=accept-new deployment.yaml service.yaml \
+                                ubuntu@172.31.11.241:/home/ubuntu/
+
+                            echo "Deploy application on MicroK8s"
+
+                            ssh -o StrictHostKeyChecking=accept-new ubuntu@172.31.11.241 "
+                            
+                                    set -e
+
+                                    sudo microk8s kubectl apply -f deployment.yaml
+                                    
+                                    sudo microk8s kubectl apply -f service.yaml
+
+                                    echo 'Checking rollout status'
+
+                                    sudo microk8s kubectl rollout status deployment/nodejs-deploy --timeout=180s
+
+                                    echo 'Checking deployments'
+
+                                    sudo microk8s kubectl get deployments
+
+                                    echo 'Checking pods'
+
+                                    sudo microk8s kubectl get pods
+
+                                    echo 'Checking services'
+
+                                    sudo microk8s kubectl get svc
+                                "
+                        '''
+                    }
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+
+        success {
+            echo 'NodeJS application deployed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check Jenkins console output.'
+        }
+    }
+}
