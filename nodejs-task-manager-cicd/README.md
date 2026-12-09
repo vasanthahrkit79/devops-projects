@@ -188,3 +188,88 @@ nodejs-task-manager-cicd/
 | `service.yaml` | Exposes the application using NodePort |
 | `.dockerignore` | Prevents unnecessary files from entering Docker build context |
 | `.gitignore` | Excludes unnecessary files from Git tracking |
+
+
+## Docker Implementation and Kubernetes Deployment
+
+### Architecture Overview
+
+This project uses Docker to containerize the Node.js Task Manager application and Kubernetes (MicroK8s) to manage application deployment.
+
+Jenkins automates the complete CI/CD process, from source code checkout to Kubernetes deployment.
+
+### Technologies Used
+
+- **Source Code Management:** Git and GitHub
+- **CI/CD Automation:** Jenkins
+- **Application:** Node.js
+- **Testing:** Jest
+- **Containerization:** Docker
+- **Container Registry:** Docker Hub
+- **Container Orchestration:** Kubernetes (MicroK8s)
+- **Infrastructure:** AWS EC2
+- **Remote Connectivity:** SSH
+
+### CI/CD Workflow
+
+1. Developers push application changes to GitHub.
+2. Jenkins retrieves the latest source code.
+3. Jenkins installs Node.js dependencies.
+4. Jest executes automated application tests.
+5. Docker builds an application image.
+6. Jenkins tags the image using the Jenkins build number.
+7. The Docker image is pushed to Docker Hub.
+8. Jenkins establishes an SSH connection to the Kubernetes EC2 instance.
+9. Jenkins replaces `IMAGE_PLACEHOLDER` in the Kubernetes deployment manifest with the newly generated Docker image.
+10. Kubernetes applies the deployment and service manifests.
+11. Kubernetes updates the running application using the new image.
+12. Jenkins verifies the deployment using the rollout status command.
+
+### Docker Implementation
+
+The application is packaged into a Docker image using a Dockerfile.
+
+Docker Hub repository:
+
+`vasanthakumara79/nodejs-task-manager`
+
+Images are versioned using Jenkins build numbers to maintain traceability between CI/CD builds and application deployments.
+
+### Kubernetes Implementation
+
+The application is deployed on a separate AWS EC2 instance running MicroK8s.
+
+Kubernetes resources:
+
+- **Deployment:** Manages application replicas and rolling updates.
+- **Pods:** Run the Node.js application containers.
+- **Service:** Provides network access to the application.
+- **Deployment Manifest:** Defines application image, replicas and container configuration.
+- **Service Manifest:** Defines application access and port configuration.
+
+### Dynamic Image Deployment
+
+Jenkins dynamically updates the Docker image in the Kubernetes deployment manifest by replacing `IMAGE_PLACEHOLDER` with the generated image tag.
+
+This avoids manually modifying Kubernetes manifests for every application release.
+
+### Deployment Verification
+
+The Kubernetes deployment is verified using:
+
+```bash
+sudo microk8s kubectl get deployments
+sudo microk8s kubectl get pods
+sudo microk8s kubectl get services
+sudo microk8s kubectl rollout status deployment/nodejs-deploy
+```
+
+### Key Learning Outcomes
+
+- Implemented Jenkins-based CI/CD automation.
+- Integrated GitHub with Jenkins.
+- Automated Docker image creation and Docker Hub publishing.
+- Configured secure SSH connectivity between separate EC2 instances.
+- Automated Kubernetes deployment using Jenkins.
+- Implemented dynamic Docker image versioning.
+- Practiced Kubernetes rolling updates and deployment verification.
