@@ -111,3 +111,80 @@ The Node.js application is exposed through a Kubernetes NodePort Service.
 Application URL:
 
 `http://<KUBERNETES-EC2-PUBLIC-IP>:30081`
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| **AWS EC2** | Hosting Jenkins and Kubernetes servers |
+| **Ubuntu Linux** | Operating system for EC2 instances |
+| **Git** | Version control |
+| **GitHub** | Source code repository |
+| **Jenkins** | Continuous Integration and Continuous Deployment |
+| **Node.js** | Backend application development |
+| **npm** | Dependency management |
+| **Jest** | Automated unit testing |
+| **Docker** | Application containerization |
+| **Docker Hub** | Docker image repository |
+| **Kubernetes (MicroK8s)** | Container orchestration |
+| **Kubernetes YAML** | Deployment and Service configuration |
+| **SSH** | Secure remote server connectivity |
+| **SCP** | Secure transfer of Kubernetes manifest files |
+| **Bash/Shell Scripting** | Pipeline automation |
+
+### Key DevOps Concepts Implemented
+
+- Continuous Integration (CI)
+- Continuous Deployment (CD)
+- Automated Testing
+- Docker Image Versioning
+- Containerization
+- Kubernetes Deployments and Services
+- Rolling Updates
+- Deployment Verification
+- Remote Server Automation
+
+## Project Directory Structure
+
+```text
+nodejs-task-manager-cicd/
+│
+├── kubernetes/
+│   ├── deployment.yaml       # Kubernetes Deployment configuration
+│   ├── service.yaml          # Kubernetes NodePort Service
+│   └── ingress.yaml          # Reserved for future Ingress implementation
+│
+├── public/
+│   ├── index.html            # Frontend HTML
+│   ├── script.js             # Frontend JavaScript
+│   └── style.css             # Frontend styling
+│
+├── tests/
+│   └── app.test.js           # Automated application test cases
+│
+├── .dockerignore             # Files excluded from Docker build context
+├── .gitignore                # Files excluded from Git
+├── app.js                    # Application routes and business logic
+├── server.js                 # Node.js application entry point
+├── Dockerfile                # Docker image build instructions
+├── Jenkinsfile               # Jenkins CI/CD pipeline
+├── package.json              # Project metadata and dependencies
+├── package-lock.json         # Locked dependency versions
+└── README.md                 # Project documentation
+```
+
+### Directory and File Description
+
+| File / Directory | Description |
+|---|---|
+| `app.js` | Contains application logic and API routes |
+| `server.js` | Starts the Node.js server |
+| `public/` | Contains frontend HTML, CSS and JavaScript |
+| `tests/` | Contains Jest automated test cases |
+| `Dockerfile` | Defines the application container image |
+| `Jenkinsfile` | Automates the CI/CD pipeline |
+| `kubernetes/` | Contains Kubernetes deployment manifests |
+| `deployment.yaml` | Defines application replicas and container configuration |
+| `service.yaml` | Exposes the application using NodePort |
+| `.dockerignore` | Prevents unnecessary files from entering Docker build context |
+| `.gitignore` | Excludes unnecessary files from Git tracking |
