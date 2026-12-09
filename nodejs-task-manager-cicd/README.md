@@ -273,3 +273,22 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 - Automated Kubernetes deployment using Jenkins.
 - Implemented dynamic Docker image versioning.
 - Practiced Kubernetes rolling updates and deployment verification.
+
+  ## Project Screenshots
+
+### 1. Application UI
+
+
+### 2. Jenkins CI/CD Pipeline
+
+
+### 3. Docker Hub Repository
+
+
+### 4. Kubernetes Deployment
+
+
+### 5. Jenkins Deployment Console Output
+
+### 6. Kubernetes Rollout History
+![Kubernetes Rollout History](screenshots/kubernetes-rollout-history.png)
