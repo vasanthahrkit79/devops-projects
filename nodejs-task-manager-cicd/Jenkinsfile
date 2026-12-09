@@ -11,13 +11,6 @@ pipeline {
     }
 
     stages {
-
-        stage('Git Checkout') {
-            steps {
-                git branch: 'main', url: 'https://github.com/vasanthahrkit79/devops-projects.git'
-            }
-        }
-
         stage('Install NodeJS Dependencies') {
             steps {
                 dir('nodejs-task-manager-cicd') {
