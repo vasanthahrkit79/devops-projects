@@ -288,22 +288,24 @@ The Node.js Task Manager application is successfully deployed on the Kubernetes 
 
 The Jenkins declarative pipeline executes the complete CI/CD workflow, including source code checkout, dependency installation, testing, Docker image creation, Docker Hub push, and Kubernetes deployment.
 
-![Jenkins Pipeline](screenshots/Jenkins-Pipeline.png)
+https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/jenkins-pipeline.png
 
 ### 3. Jenkins Build Console Output
 
 The Jenkins console output confirms successful execution of the deployment pipeline.
 
-![Jenkins Console Output](screenshots/Jenkins-Console-Output.png)
+https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/jenkins-console-output.png
 
 ### 4. Docker Hub Repository
 
 The Docker images are successfully pushed to Docker Hub with version-based tags.
 
-![Docker Hub Images](screenshots/DockerHub-Images.png)
+https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/dockerhub-images.png
 
 ### 5. Kubernetes Deployment Verification
 
 The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
 
 https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/kubernetes-deployment.png
+
+
