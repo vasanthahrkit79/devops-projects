@@ -150,28 +150,36 @@ Application URL:
 nodejs-task-manager-cicd/
 │
 ├── kubernetes/
-│   ├── deployment.yaml       # Kubernetes Deployment configuration
-│   ├── service.yaml          # Kubernetes NodePort Service
-│   └── ingress.yaml          # Reserved for future Ingress implementation
+│   ├── deployment.yaml          # Kubernetes Deployment configuration
+│   ├── service.yaml             # Kubernetes NodePort Service
+│   └── ingress.yaml             # Reserved for future Ingress implementation
 │
 ├── public/
-│   ├── index.html            # Frontend HTML
-│   ├── script.js             # Frontend JavaScript
-│   └── style.css             # Frontend styling
+│   ├── index.html               # Frontend HTML
+│   ├── script.js                # Frontend JavaScript
+│   └── style.css                # Frontend styling
 │
 ├── tests/
-│   └── app.test.js           # Automated application test cases
+│   └── app.test.js              # Automated application test cases
 │
-├── .dockerignore             # Files excluded from Docker build context
-├── .gitignore                # Files excluded from Git
-├── app.js                    # Application routes and business logic
-├── server.js                 # Node.js application entry point
-├── Dockerfile                # Docker image build instructions
-├── Jenkinsfile               # Jenkins CI/CD pipeline
-├── package.json              # Project metadata and dependencies
-├── package-lock.json         # Locked dependency versions
-└── README.md                 # Project documentation
+├── screenshots/
+│   ├── Application UI.png
+│   ├── jenkins-pipeline.png
+│   ├── jenkins-console-output.png
+│   ├── dockerhub-images.png
+│   └── kubernetes-deployment.png
+│
+├── .dockerignore                # Files excluded from Docker build context
+├── .gitignore                   # Files excluded from Git
+├── app.js                       # Application routes and business logic
+├── server.js                    # Node.js application entry point
+├── Dockerfile                   # Docker image build instructions
+├── Jenkinsfile                  # Jenkins CI/CD pipeline
+├── package.json                 # Project metadata and dependencies
+├── package-lock.json            # Locked dependency versions
+└── README.md                    # Project documentation
 ```
+
 
 ### Directory and File Description
 
@@ -316,9 +324,23 @@ The Docker images are successfully pushed to Docker Hub with version-based tags.
 
 The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
 
-These commands verify node readiness, deployment availability, pod status, and service configuration.
-
 
 <img width="792" height="280" alt="kubernetes-deployment" src="https://github.com/user-attachments/assets/2ff8b2e2-3469-4c3b-9563-a69afbba5df6" />
 
+
+The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
+
+Verify Application Deployment:
+
+sudo microk8s kubectl get deployments
+
+Verify Running Pods:
+
+sudo microk8s kubectl get pods 
+
+Verify Kubernetes Services:
+
+sudo microk8s kubectl get services
+
+These commands help verify that the Kubernetes node is Ready, the application deployment is available, the pods are running, and the NodePort service is configured correctly
 
