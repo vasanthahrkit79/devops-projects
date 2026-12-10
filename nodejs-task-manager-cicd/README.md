@@ -282,19 +282,23 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 The Node.js Task Manager application is successfully deployed on the Kubernetes cluster and accessible through the NodePort service.
 
 
-
 <img width="1324" height="715" alt="Application UI" src="https://github.com/user-attachments/assets/b9534b6f-41eb-4d14-b5f0-0e5b1ade0ed1" />
 
 
 ### 2. Jenkins CI/CD Pipeline
 
-*The Jenkins declarative pipeline automates source code checkout, dependency installation, testing, Docker image creation, Docker Hub pu*blishing, and Kubernetes deployment.
+The Jenkins declarative pipeline executes the complete CI/CD workflow, including source code checkout, dependency installation, testing, Docker image creation, Docker Hub push, and Kubernetes deploymen
 
+<img width="1341" height="616" alt="jenkins-pipeline" src="https://github.com/user-attachments/assets/64668b40-966e-46a1-b077-bde9d37af8ae" />
 
 
 ### 3. Jenkins Build Console Output
 
 The Jenkins console output confirms successful execution of the deployment pipeline.
+
+
+<img width="1046" height="577" alt="jenkins-console-output" src="https://github.com/user-attachments/assets/6437c791-7f31-4974-b5ba-4f71d46651d9" />
+
 
 
 
@@ -303,34 +307,18 @@ The Jenkins console output confirms successful execution of the deployment pipel
 The Docker images are successfully pushed to Docker Hub with version-based tags.
 
 
+<img width="1354" height="612" alt="dockerhub-images" src="https://github.com/user-attachments/assets/28d7a911-f26b-4103-88bd-f13781cb6057" />
+
+
+
 
 ### 5. Kubernetes Deployment Verification
 
 The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
 
-**Verify Kubernetes Nodes:**
-
-```bash
-sudo microk8s kubectl get nodes
-```
-
-**Verify Application Deployment:**
-
-```bash
-sudo microk8s kubectl get deployments
-```
-
-**Verify Running Pods:**
-
-```bash
-sudo microk8s kubectl get pods -o wide
-```
-
-**Verify Kubernetes Services:**
-
-```bash
-sudo microk8s kubectl get services
-```
-
 These commands verify node readiness, deployment availability, pod status, and service configuration.
+
+
+<img width="792" height="280" alt="kubernetes-deployment" src="https://github.com/user-attachments/assets/2ff8b2e2-3469-4c3b-9563-a69afbba5df6" />
+
 
