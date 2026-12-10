@@ -277,6 +277,7 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
   ## Project Screenshots
 
 ### 1. Application UI
+<img width="1324" height="715" alt="Application UI" src="https://github.com/user-attachments/assets/58973f20-f6c7-4f2d-8162-d53a9d5272fe" />
 
 
 ### 2. Jenkins CI/CD Pipeline
@@ -290,5 +291,4 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 
 ### 5. Jenkins Deployment Console Output
 
-### 6. Kubernetes Rollout History
-![Kubernetes Rollout History](screenshots/kubernetes-rollout-history.png)
+
