@@ -306,30 +306,4 @@ The Docker images are successfully pushed to Docker Hub with version-based tags.
 
 The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
 
-**Verify Kubernetes Nodes:**
-
-```bash
-sudo microk8s kubectl get nodes
-```
-
-**Verify Application Deployment:**
-
-```bash
-sudo microk8s kubectl get deployments
-```
-
-**Verify Running Pods:**
-
-```bash
-sudo microk8s kubectl get pods -o wide
-```
-
-**Verify Kubernetes Services:**
-
-```bash
-sudo microk8s kubectl get services
-```
-
-These commands help verify that the Kubernetes node is Ready, the application deployment is available, the pods are running, and the NodePort service is configured correctly.
-
-![Kubernetes Deployment Verification](screenshots/Kubernetes-Deployment.png)
+https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/kubernetes-deployment.png
