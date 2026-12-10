@@ -22,7 +22,7 @@ The application is integrated with a Jenkins CI/CD pipeline that automates the f
 3. Maintain versioned Docker images in Docker Hub.
 4. Deploy applications on Kubernetes using YAML manifests.
 5. Automate remote Kubernetes deployment through Jenkins and SSH.
-6. Understand Kubernetes deployment updates and rollback mechanisms.
+6. Understand Kubernetes deployment updates mechanisms.
 
 ## Application Features
 
@@ -274,38 +274,59 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 - Implemented dynamic Docker image versioning.
 - Practiced Kubernetes rolling updates and deployment verification.
 
- 
 ## Project Screenshots
 
 ### 1. Application Running on Kubernetes
 
 The Node.js Task Manager application is successfully deployed on the Kubernetes cluster and accessible through the NodePort service.
 
-[nodejs-task-manager-cicd/screenshots/Application UI.png](https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/Application%20UI.png)
 
 
 ### 2. Jenkins CI/CD Pipeline
 
-The Jenkins declarative pipeline executes the complete CI/CD workflow, including source code checkout, dependency installation, testing, Docker image creation, Docker Hub push, and Kubernetes deployment.
+*The Jenkins declarative pipeline automates source code checkout, dependency installation, testing, Docker image creation, Docker Hub pu*blishing, and Kubernetes deployment.
 
-https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/jenkins-pipeline.png
+
 
 ### 3. Jenkins Build Console Output
 
 The Jenkins console output confirms successful execution of the deployment pipeline.
 
-https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/jenkins-console-output.png
+
 
 ### 4. Docker Hub Repository
 
 The Docker images are successfully pushed to Docker Hub with version-based tags.
 
-https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/dockerhub-images.png
+
 
 ### 5. Kubernetes Deployment Verification
 
 The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
 
-https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/kubernetes-deployment.png
+**Verify Kubernetes Nodes:**
 
+```bash
+sudo microk8s kubectl get nodes
+```
+
+**Verify Application Deployment:**
+
+```bash
+sudo microk8s kubectl get deployments
+```
+
+**Verify Running Pods:**
+
+```bash
+sudo microk8s kubectl get pods -o wide
+```
+
+**Verify Kubernetes Services:**
+
+```bash
+sudo microk8s kubectl get services
+```
+
+These commands verify node readiness, deployment availability, pod status, and service configuration.
 
