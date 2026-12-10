@@ -281,7 +281,7 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 
 The Node.js Task Manager application is successfully deployed on the Kubernetes cluster and accessible through the NodePort service.
 
-nodejs-task-manager-cicd/screenshots/Application UI.png
+[nodejs-task-manager-cicd/screenshots/Application UI.png](https://github.com/vasanthahrkit79/devops-projects/blob/main/nodejs-task-manager-cicd/screenshots/Application%20UI.png)
 
 
 ### 2. Jenkins CI/CD Pipeline
