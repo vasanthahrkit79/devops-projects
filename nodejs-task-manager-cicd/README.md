@@ -274,14 +274,15 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 - Implemented dynamic Docker image versioning.
 - Practiced Kubernetes rolling updates and deployment verification.
 
-  ## Project Screenshots
+ 
 ## Project Screenshots
 
 ### 1. Application Running on Kubernetes
 
 The Node.js Task Manager application is successfully deployed on the Kubernetes cluster and accessible through the NodePort service.
 
-![Application UI](screenshots/Application-UI.png)
+nodejs-task-manager-cicd/screenshots/Application UI.png
+
 
 ### 2. Jenkins CI/CD Pipeline
 
