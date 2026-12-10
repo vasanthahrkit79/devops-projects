@@ -275,20 +275,60 @@ sudo microk8s kubectl rollout status deployment/nodejs-deploy
 - Practiced Kubernetes rolling updates and deployment verification.
 
   ## Project Screenshots
+## Project Screenshots
 
-### 1. Application UI
-<img width="1324" height="715" alt="Application UI" src="https://github.com/user-attachments/assets/58973f20-f6c7-4f2d-8162-d53a9d5272fe" />
+### 1. Application Running on Kubernetes
 
+The Node.js Task Manager application is successfully deployed on the Kubernetes cluster and accessible through the NodePort service.
+
+![Application UI](screenshots/Application-UI.png)
 
 ### 2. Jenkins CI/CD Pipeline
 
+The Jenkins declarative pipeline executes the complete CI/CD workflow, including source code checkout, dependency installation, testing, Docker image creation, Docker Hub push, and Kubernetes deployment.
 
-### 3. Docker Hub Repository
+![Jenkins Pipeline](screenshots/Jenkins-Pipeline.png)
 
+### 3. Jenkins Build Console Output
 
-### 4. Kubernetes Deployment
+The Jenkins console output confirms successful execution of the deployment pipeline.
 
+![Jenkins Console Output](screenshots/Jenkins-Console-Output.png)
 
-### 5. Jenkins Deployment Console Output
+### 4. Docker Hub Repository
 
+The Docker images are successfully pushed to Docker Hub with version-based tags.
 
+![Docker Hub Images](screenshots/DockerHub-Images.png)
+
+### 5. Kubernetes Deployment Verification
+
+The following commands are executed on the Kubernetes EC2 instance to verify the cluster status and application deployment.
+
+**Verify Kubernetes Nodes:**
+
+```bash
+sudo microk8s kubectl get nodes
+```
+
+**Verify Application Deployment:**
+
+```bash
+sudo microk8s kubectl get deployments
+```
+
+**Verify Running Pods:**
+
+```bash
+sudo microk8s kubectl get pods -o wide
+```
+
+**Verify Kubernetes Services:**
+
+```bash
+sudo microk8s kubectl get services
+```
+
+These commands help verify that the Kubernetes node is Ready, the application deployment is available, the pods are running, and the NodePort service is configured correctly.
+
+![Kubernetes Deployment Verification](screenshots/Kubernetes-Deployment.png)
